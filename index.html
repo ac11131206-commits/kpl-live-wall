@@ -3,6 +3,24 @@
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2d;--panel2:#17243a;--line:#263750;--text:#edf3fb;--muted:#8fa2bb;--blue:#6daeff;--green:#4ed2a3;--red:#ff7777}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"PingFang SC","Microsoft Yahei",sans-serif}button,input,select,textarea{font:inherit}button{border:1px solid var(--line);background:#1a2940;color:var(--text);padding:8px 12px;border-radius:9px;cursor:pointer;transition:border-color .15s,background .15s}button:hover{border-color:var(--blue);background:#20334f}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--blue);color:#071321;border-color:var(--blue);font-weight:700}.quiet{background:transparent}.danger{color:#ffaaaa}.wrap{max-width:1600px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}.brand{display:flex;align-items:center;gap:11px}.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#66b1ff,#8e83ff);display:grid;place-items:center;color:#071321;font-weight:900}.brand h1{font-size:19px;margin:0}.sub,.muted{color:var(--muted);font-size:12px}.actions,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.layout{display:grid;grid-template-columns:350px minmax(0,1fr);gap:14px}
 body:not(.select-mode) .layout{grid-template-columns:minmax(0,1fr)}
+/* 主页面只呈现直播画面，不展示平台导航或名单 */
+body:not(.select-mode) .wrap{max-width:none;padding:0}
+body:not(.select-mode) .top{position:fixed;z-index:5;top:10px;right:12px;margin:0}
+body:not(.select-mode) .brand,body:not(.select-mode) .top .actions button:not(#pageNav),body:not(.select-mode) .foot,body:not(.select-mode) .notice{display:none!important}
+body:not(.select-mode) #pageNav{background:#101a2acc;border-color:#52647d;color:#edf3fb;backdrop-filter:blur(8px)}
+body:not(.select-mode) .panel{border:0;border-radius:0;background:#000;min-height:100vh}
+body:not(.select-mode) .stagehead{position:fixed;z-index:4;left:12px;top:10px;border:0;padding:0;background:transparent}
+body:not(.select-mode) .stagehead .left strong,body:not(.select-mode) .stagehead #allOpen,body:not(.select-mode) .stagehead #allRemove,body:not(.select-mode) .stagehead .right span,body:not(.select-mode) .stagehead #exportCsv{display:none}
+body:not(.select-mode) .stagehead .right{position:fixed;right:130px;top:10px}
+body:not(.select-mode) .stagehead select{background:#101a2acc;color:#edf3fb;border:1px solid #52647d;border-radius:8px;padding:7px}
+body:not(.select-mode) .stage{min-height:100vh;height:100vh;padding:0;gap:2px;background:#000;align-content:stretch}
+body:not(.select-mode) .tile{border:0;border-radius:0;background:#000}
+body:not(.select-mode) .tiletop,body:not(.select-mode) .tilefoot{display:none}
+body:not(.select-mode) .screen{height:100%;aspect-ratio:auto}
+body:not(.select-mode) .screen iframe{height:100%;min-height:0}
+body:not(.select-mode) .empty{min-height:100vh;background:#000;color:#aab7c8}
+body:not(.select-mode) .empty p{color:#718096}
+body:not(.select-mode) .empty a{border:1px solid #52647d;border-radius:9px;padding:10px 16px;text-decoration:none!important}
 body:not(.select-mode) .layout>.panel:first-child{display:none}
 body:not(.select-mode) .stage{min-height:calc(100vh - 210px)}
 body.select-mode .layout{grid-template-columns:minmax(0,1fr)}
